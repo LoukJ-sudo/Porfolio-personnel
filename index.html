@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Portfolio Personnel</title>
+    <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+    <style>
+       
+        /* ==========================================
+           VARIABLES & THÈME (Clair / Sombre)
+           ========================================== */
+        :root {
+            --primary: #6366f1; /* Violet moderne */
+            --primary-hover: #4f46e5;
+            --accent: #a855f7;  /* Violet clair/rose */
+            --bg: #f8fafc;
+            --bg-card: #ffffff;
+            --text: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --transition: all 0.3s ease;
+        }
+
+        /* Mode Sombre activé via Checkbox (sans JS) */
+        #dark-mode-toggle {
+            display: none;
+        }
+
+        #dark-mode-toggle:checked ~ *,
+        #dark-mode-toggle:checked ~ body {
+            --bg: #0f172a;
+            --bg-card: #1e293b;
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #334155;
+        }
+
+        /* Reset global */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            transition: var(--transition);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 0;
+        }
+
+        section {
+            padding: 5rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 4px;
+            background: var(--accent);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* ==========================================
+           HEADER / NAVIGATION
+           ========================================== */
+        header {
+            position: sticky;
+            top: 0;
+            background: var(--bg-card);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+        }
+
+        /* Switch Mode Sombre */
+        .theme-label {
+            cursor: pointer;
+            padding: 5px 10px;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            background: var(--bg);
+            transition: var(--transition);
+            user-select: none;
+        }
+
+        /* ==========================================
+           1. HERO SECTION
+           ========================================== */
+        #hero {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            min-height: 80vh;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(168, 85, 247, 0.1));
+            padding: 2rem;
+        }
+
+        .hero-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--primary);
+            margin-bottom: 1.5rem;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .hero-title {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: var(--transition);
+        }
+
+        .cta-btn:hover {
+            background: var(--primary-hover);
+            transform: scale(1.05);
+        }
+
+        /* ==========================================
+           2. ABOUT SECTION
+           ========================================== */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .about-text p {
+            margin-bottom: 1rem;
+            color: var(--text-muted);
+        }
+
+        /* ==========================================
+           3. SKILLS SECTION
+           ========================================== */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        .skill-bar {
+            background: var(--border);
+            height: 10px;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-top: 5px;
+        }
+
+        .skill-progress {
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            height: 100%;
+            border-radius: 5px;
+            width: 0; /* Animé par le scroll ou au chargement */
+            transition: width 1.5s ease-out;
+        }
+
+        /* Déclenchement de l'animation de barre (simulée ici) */
+        .skill-item:hover .skill-progress {
+            filter: brightness(1.1);
+        }
+
+        /* ==========================================
+           4. PROJETS SECTION (Galerie 5-6 projets)
+           ========================================== */
+        .projets-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .projet-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .projet-img-container {
+            position: relative;
+            overflow: hidden;
+            height: 200px;
+            background: #cbd5e1;
+        }
+
+        /* Placeholder visuel pour l'image du projet */
+        .projet-img-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .projet-info {
+            padding: 1.5rem;
+            position: relative;
+            background: var(--bg-card);
+            transition: var(--transition);
+        }
+
+        .projet-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin: 0.8rem 0;
+        }
+
+        .tag {
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--primary);
+            font-size: 0.75rem;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-weight: 600;
+        }
+
+        .projet-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .projet-link {
+            font-size: 0.9rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .projet-link:hover {
+            color: var(--accent);
+        }
+
+        /* --- AU HOVER : Description plus longue en CSS pur --- */
+        .projet-desc-longue {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-card);
+            padding: 1.5rem;
+            transition: var(--transition);
+            box-sizing: border-box;
+            opacity: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .projet-card:hover .projet-desc-longue {
+            top: 0;
+            opacity: 1;
+        }
+
+        .projet-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        /* ==========================================
+           5. EXPERIENCE (Timeline)
+           ========================================== */
+        .timeline {
+            position: relative;
+            border-left: 2px solid var(--primary);
+            margin: 0 auto;
+            padding-left: 20px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2.5rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -27px;
+            top: 5px;
+            background: var(--bg);
+            border: 3px solid var(--primary);
+            border-radius: 50%;
+            width: 12px;
+            height: 12px;
+        }
+
+        .time-date {
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .time-title {
+            font-size: 1.2rem;
+            margin: 5px 0;
+        }
+
+        /* ==========================================
+           6. CONTACT (Formulaire)
+           ========================================== */
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-control {
+            padding: 0.8rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--bg-card);
+            color: var(--text);
+            font-family: inherit;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        /* ==========================================
+           7. FOOTER & RESEAUX
+           ========================================== */
+        footer {
+            background: var(--bg-card);
+            border-top: 1px solid var(--border);
+            text-align: center;
+            padding: 3rem 0;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-icon {
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            transition: var(--transition);
+        }
+
+        .social-icon:hover {
+            color: var(--primary);
+            transform: scale(1.2);
+        }
+
+        /* ==========================================
+           MEDIA QUERIES (3 breakpoints : Mobile-first)
+           ========================================== */
+
+        /* --- BREAKPOINT 1 : Tablettes (min 768px) --- */
+        @media (min-width: 768px) {
+            .about-content {
+                grid-template-columns: 1fr 1fr;
+            }
+            .skills-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .projets-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .contact-wrapper {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        /* --- BREAKPOINT 2 : Desktop Standard (min 1024px) --- */
+        @media (min-width: 1024px) {
+            .projets-grid {
+                grid-template-columns: 1fr 1fr 1fr;
+            }
+            .hero-title {
+                font-size: 3.5rem;
+            }
+        }
+
+        /* --- BREAKPOINT 3 : Grand Écran (min 1440px) --- */
+        @media (min-width: 1440px) {
+            .container {
+                max-width: 1300px;
+            }
+        } 
+    </style>
+
+    <input type="checkbox" id="dark-mode-toggle">
+
+    <!-- Header / Navigation -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">Louk.J-DevFullstack</div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#about" class="nav-link">Me concernant</a></li>
+                    <li><a href="#skills" class="nav-link">Compétences</a></li>
+                    <li><a href="#projets" class="nav-link">Projets</a></li>
+                    <li><a href="#experience" class="nav-link">Parcours</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                    <li>
+                        <label for="dark-mode-toggle" class="theme-label">🌗 Mode</label>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="hero">
+        <img class="hero-img" src="C:\Users\Famille\Documents\Projet S6\Porfolio personnel\akieni academy.jpg" alt="Ma Photo">
+        <h1 class="hero-title">Jaurez Mardochey LOUKINZOU</h1>
+        <p class="hero-subtitle">Développeur Full-Stack en formation chez Akieni Academy</p>
+        <a href="#contact" class="cta-btn">Me contacter</a>
+    </section>
+
+    <div class="container">
+
+        <section id="about">
+            <h2 class="section-title">À propos de moi</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>En reconvertion, je compile depuis plusieurs semaines des connaissances sur les fondamentaux du langage web, je vise à conçevoir des sites web optimisés, esthétiques et fonctionnels.</p>
+                    <p>Mon parcours jusqu'ici dans le domaine m'a permis d'acquérir une rigueur dans l'apprentissage et une approche centrée sur ce que l'utilisateur souhaite avoir comme experience .</p>
+                </div>
+                <div class="about-text">
+                    <p><strong>Localisation :</strong> Brazzaville, CONGO</p>
+                    <p><strong>Intérêts :</strong> Comprendre les fondamentaux des langages web et créer des expériences utilisateur exceptionnelles avec des applications.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills">
+            <h2 class="section-title">Mes Compétences</h2>
+            <div class="skills-grid">
+                <div class="skill-item">
+                    <span>HTML5 / CSS3</span>
+                    <div class="skill-bar"><div class="skill-progress" style="width: 90%;"></div></div>
+                </div>
+                <div class="skill-item">
+                    <span>JavaScript (ES6+)-A venir phase 2 de la formation </span>
+                    <div class="skill-bar"><div class="skill-progress" style="width: 3%;"></div></div>
+                </div>
+                <div class="skill-item">
+                    <span>React / Next.js-A venir dans la suite de la formation </span>
+                    <div class="skill-bar"><div class="skill-progress" style="width: 1%;"></div></div>
+                </div>
+                <div class="skill-item">
+                    <span>UI Design / Figma-pas encore acquis</span>
+                    <div class="skill-bar"><div class="skill-progress" style="width: 0%;"></div></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projets">
+            <h2 class="section-title">Mes Projets</h2>
+            <div class="projets-grid">
+                
+                <div class="projet-card">
+                    <div class="projet-img-container">
+                        <div class="projet-img-placeholder"> article du blog personnel</div>
+                    </div>
+                    <div class="projet-info">
+                        <h3>PlatForm'</h3>
+                        <p>Un interface sur un blog personnel.</p>
+                        <div class="projet-tags">
+                            <span class="tag">HTML-structure & sementique</span>
+                            <span class="tag">CSS</span>
+                        </div>
+                        <div class="projet-links">
+                            <a href="#" class="projet-link">https://github.com/LoukJ-sudo/article-du-blog-personnel</a>
+                        </div>
+                    </div>
+                    <div class="projet-desc-longue">
+                        <h3>PlatForm'</h3>
+                        <p>Un interface sur un blog personnel qui offre une flexibilité dans la gestion du contenu.</p>
+                    </div>
+                </div>
+
+                <div class="projet-card">
+                    <div class="projet-img-container">
+                        <div class="projet-img-placeholder">Dashboard admin Layout</div>
+                    </div>
+                    <div class="projet-info">
+                        <h3>Analytics Pro</h3>
+                        <p>Dashboard interactif pour l'analyse de données.</p>
+                        <div class="projet-tags">
+                            <span class="tag">HTML</span>
+                            <span class="tag">CSS FLEXBOX & GRID</span>
+                        </div>
+                        <div class="projet-links">
+                            <a href="#" class="projet-link">https://github.com/LoukJ-sudo/projet-Dashbord</a>
+                        </div>
+                    </div>
+                    <div class="projet-desc-longue">
+                        <h3>Analytics Pro</h3>
+                        <p>Visualisation de flux de données en temps réel. Comprend des filtres personnalisables par date et des fonctionnalités d'export PDF/CSV automatiques.</p>
+                    </div>
+                </div>
+
+                <div class="projet-card">
+                    <div class="projet-img-container">
+                        <div class="projet-img-placeholder">Menu restaurant</div>
+                    </div>
+                    <div class="projet-info">
+                        <h3>Interface d'un restaurant de la place</h3>
+                        <p>plats, qualite-prix accessibles.</p>
+                        <div class="projet-tags">
+                            <span class="tag">HTML</span>
+                            <span class="tag">CSS grid</span>
+                        </div>
+                        <div class="projet-links">
+                            <a href="#" class="projet-link">https://github.com/LoukJ-sudo/Projet-menu-restaurant</a>
+                        </div>
+                    </div>
+                    <div class="projet-desc-longue">
+                        <h3>Interface d'un restaurant de la place</h3>
+                        <p>Une interface utilisateur pour un restaurant de la place, permettant de visualiser les plats et de passer des commandes.</p>
+                    </div>
+                </div>
+
+                <div class="projet-card">
+                    <div class="projet-img-container">
+                        <div class="projet-img-placeholder">Gallerie photo</div>
+                    </div>
+                    <div class="projet-info">
+                        <h3>Presentation d'une gallerie photo</h3>
+                        <p>Paysages, tableaux, flore, faune et decouvertes.</p>
+                        <div class="projet-tags">
+                            <span class="tag">html</span>
+                            <span class="tag">CSS grid</span>
+                        </div>
+                        <div class="projet-links">
+                            <a href="#" class="projet-link">https://github.com/LoukJ-sudo/galerie-photo-</a>
+                        </div>
+                    </div>
+                    <div class="projet-desc-longue">
+                        <h3>Presentation d'une gallerie photo</h3>
+                        <p>Une galerie photo présentant des paysages, tableaux, flore et faune.</p>
+                    </div>
+                </div>
+
+                <div class="projet-card">
+                    <div class="projet-img-container">
+                        <div class="projet-img-placeholder">Profil personnel</div>
+                    </div>
+                    <div class="projet-info">
+                        <h3>Profil personnel</h3>
+                        <p>Présentation de mes compétences et de mon parcours professionnel.</p>
+                        <div class="projet-tags">
+                            <span class="tag">VSCODE</span>
+                            <span class="tag">HTML pur</span>
+                        </div>
+                        <div class="projet-links">
+                            <a href="#" class="projet-link">https://github.com/LoukJ-sudo/profil-personnel</a>
+                        </div>
+                    </div>
+                    <div class="projet-desc-longue">
+                        <h3>Dev Fullstack</h3>
+                        <p>A la 6em semaine d'apprentissage en fullstack.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="experience">
+            <h2 class="section-title">Mon Parcours</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <span class="time-date">2026 - Présent</span>
+                    <h3 class="time-title">Développeur Fullstack</h3>
+                    <p class="time-desc" style="color: var(--text-muted);">En formation chez Akieni Academy.</p>
+                </div>
+                <div class="timeline-item">
+                    <span class="time-date">2026 - juin</span>
+                    <h3 class="time-title">Développeur Full-Stack - debut de la formation</h3>
+                    <p class="time-desc" style="color: var(--text-muted);">Apprentissage des fondamentaux sur le web.</p>
+                </div>
+                <div class="timeline-item">
+                    <span class="time-date">2026-mai</span>
+                    <h3 class="time-title">Admission au programme Akieni Academy</h3>
+                    <p class="time-desc" style="color: var(--text-muted);">Debut de l'aventure dans le monde du developpement web.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2 class="section-title">Me Contacter</h2>
+            <div class="contact-wrapper">
+                <div>
+                    <h3>Une idée de projet ?</h3>
+                    <p style="color: var(--text-muted); margin: 1rem 0;">N'hésitez pas à remplir le formulaire pour me parler de vos besoins ou de votre vision.</p>
+                    <p><strong>Email :</strong> mardocheyloukinzou@gmail.com</p>
+                </div>
+                <form class="contact-form" action="#" method="POST">
+                    <div class="form-group">
+                        <label for="name">Nom / Entreprise</label>
+                        <input type="text" id="name" name="name" class="form-control" placeholder="Louk.J" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Adresse email</label>
+                        <input type="email" id="email" name="email" class="form-control" placeholder="mardocheyloukinzou@gmail.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Votre Message</label>
+                        <textarea id="message" name="message" rows="5" class="form-control" placeholder="Bonjour, j'aimerais collaborer avec vous pour..." required></textarea>
+                    </div>
+                    <button type="submit" class="cta-btn" style="border: none; cursor: pointer;">Envoyer</button>
+                </form>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <div class="social-links">
+            <a href="#" class="social-icon">🐙 Louk.J-sudo</a>
+            <a href="#" class="social-icon">💼 Mardochey Loukinzou</a>
+        </div>
+        <p>&copy;Louk.J Réalisé avec passion en HTML et CSS.</p>
+    </footer>
+
+</body>
+</html>
